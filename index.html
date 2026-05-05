@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>The Grand Dining | White, Black & Gold Italian Menu - Lagos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefcf8; /* warm crisp white background */
+      color: #1a1a1a; /* deep black for text */
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, .logo, .section-title { font-family: 'Playfair Display', serif; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 28px; }
+    
+    /* White & black header with gold accents */
+    header {
+      background: #ffffff;
+      color: #1a1a1a;
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      border-bottom: 2px solid #d4af37;
+    }
+    .nav-wrapper { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; }
+    .logo h2 {
+      font-size: 1.9rem;
+      letter-spacing: -0.5px;
+      color: #1e1e1e; /* black */
+      text-shadow: 1px 1px 0px rgba(212,175,55,0.2);
+    }
+    .logo p {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: #b68b2c; /* gold */
+      font-weight: 500;
+    }
+    .nav-links { display: flex; gap: 28px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #1e1e1e;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #d4af37;
+      color: #d4af37;
+    }
+    
+    /* Hero: white/black layered with gold glow */
+    .hero {
+      background: linear-gradient(105deg, rgba(255,252,240,0.92) 0%, rgba(255,250,235,0.88) 100%),
+                  url('https://images.pexels.com/photos/37307304/pexels-photo-37307304.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center 50%;
+      background-repeat: no-repeat;
+      color: #1a1a1a;
+      padding: 80px 0 96px;
+      text-align: center;
+      border-bottom: 2px solid #d4af37;
+      position: relative;
+    }
+    .hero h1 {
+      font-size: 3.4rem;
+      margin-bottom: 20px;
+      color: #000000;
+      text-shadow: 1px 1px 0 rgba(212,175,55,0.4);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #2c2c2c;
+      font-weight: 500;
+    }
+    .reserve-cta {
+      margin-top: 32px;
+      display: inline-block;
+      background: #d4af37; /* rich gold */
+      padding: 14px 42px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1.05rem;
+      color: #0a0a0a;
+      text-decoration: none;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+      letter-spacing: 0.5px;
+      border: 1px solid #e6c454;
+    }
+    .reserve-cta:hover { background: #b38f2f; color: #fff; transform: scale(1.02); }
+    
+    .section-title {
+      font-size: 2.4rem;
+      text-align: center;
+      margin: 56px 0 32px;
+      border-bottom: 4px solid #d4af37;
+      display: inline-block;
+      padding-bottom: 8px;
+      color: #000000;
+    }
+    .title-wrapper { text-align: center; }
+    
+    /* card styling: white background, black text, gold borders */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 36px; margin-bottom: 64px; }
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+      transition: transform 0.25s ease, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #e8e0cc;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.12);
+      border-color: #d4af37;
+    }
+    .card-img { height: 210px; width: 100%; object-fit: cover; background: #f3efe7; display: block; }
+    .card-content { padding: 22px; flex: 1; }
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: #1a1a1a;
+    }
+    .price {
+      color: #d4af37;
+      font-weight: 800;
+      font-size: 1.15rem;
+      background: #faf7f0;
+      padding: 4px 12px;
+      border-radius: 40px;
+      border: 1px solid #d4af37;
+    }
+    .ingredients {
+      font-size: 0.85rem;
+      color: #4a4a4a;
+      margin: 12px 0;
+      line-height: 1.45;
+      background: #fefaf2;
+      padding: 10px 14px;
+      border-radius: 20px;
+      border-left: 3px solid #d4af37;
+    }
+    .desc { font-size: 0.9rem; color: #2b2b2b; margin-bottom: 6px; font-weight: 400; }
+    
+    /* shelf / image banners — white/gold frame */
+    .shelf-container {
+      background: #ffffff;
+      border-radius: 32px;
+      overflow: hidden;
+      margin: 24px 0 40px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+      border: 1px solid #d4af37;
+    }
+    .shelf-container img { width: 100%; height: 320px; object-fit: cover; display: block; }
+    
+    /* About section — white card with gold border */
+    .about-section {
+      background: #ffffff;
+      border-radius: 36px;
+      padding: 48px 56px;
+      margin: 48px 0 40px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+      border: 1px solid #d4af37;
+    }
+    .about-section h2 {
+      font-size: 2.2rem;
+      color: #000000;
+      margin-bottom: 24px;
+      font-family: 'Playfair Display', serif;
+    }
+    .about-section p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #2a2a2a;
+      max-width: 900px;
+      margin: 0 auto 20px auto;
+    }
+    .about-signature {
+      margin-top: 24px;
+      font-style: italic;
+      color: #b68b2c;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    
+    /* reservation card: white, gold trim, black labels */
+    .reservation-card {
+      background: #ffffff;
+      border-radius: 36px;
+      padding: 36px 44px;
+      margin: 48px 0 70px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.05);
+      border: 1px solid #d4af37;
+    }
+    .reservation-card h3 { color: #000000; font-size: 1.9rem; margin-bottom: 20px; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; }
+    .form-group { flex: 1; min-width: 180px; }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+      color: #000000;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 32px;
+      border: 1px solid #d4af37;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #1a1a1a;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #e6c454;
+      box-shadow: 0 0 5px rgba(212, 175, 55, 0.4);
+    }
+    .btn-reserve {
+      background: #d4af37;
+      color: #0a0a0a;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 44px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-reserve:hover { background: #b38f2f; color: #fff; transform: scale(0.98); }
+    
+    footer {
+      background: #fefcf8;
+      color: #2d2d2d;
+      text-align: center;
+      padding: 32px;
+      margin-top: 20px;
+      border-top: 1px solid #d4af37;
+    }
+    footer p { color: #1f1f1f; }
+    
+    @media (max-width: 700px) {
+      .nav-wrapper { flex-direction: column; align-items: center; text-align: center; }
+      .card-title { flex-direction: column; align-items: flex-start; }
+      .reservation-card { padding: 24px; }
+      .about-section { padding: 32px 24px; }
+      .hero h1 { font-size: 2.2rem; }
+      .shelf-container img { height: 200px; }
+      .hero { padding: 50px 0 70px; background-position: center 30%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrapper">
+    <div class="logo"><h2>The Grand Dining</h2><p>Italian Ristorante · Lagos</p></div>
+    <div class="nav-links">
+      <a href="#full-menu">Full Menu</a><a href="#pasta">Pasta Fresca</a><a href="#pizza">Pizza</a>
+      <a href="#wine">Vini</a><a href="#drinks">Drinks</a><a href="#coffee">Coffee & Dolci</a><a href="#about">About</a><a href="#reservation">Reserve</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section with light overlay & gold elegance -->
+<section class="hero">
+  <div class="container">
+    <h1>La Dolce Vita in Lagos</h1>
+    <p>Authentic Italian cuisine, handcrafted pasta, wood‑fired pizza, curated wines & signature cocktails.<br> Every dish tells a story.</p>
+    <a href="#reservation" class="reserve-cta">Book Your Table →</a>
+  </div>
+</section>
+
+<div class="container" id="full-menu">
+  <!-- PASTA FRESCA -->
+  <div class="title-wrapper" id="pasta"><h2 class="section-title">🍝 Pasta Fresca</h2></div>
+  <div class="menu-grid">
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Carbonara"><div class="card-content"><div class="card-title"><span>Spaghetti Carbonara</span><span class="price">₦22,400</span></div><div class="ingredients">🧄 Pancetta, egg yolk, pecorino cheese, black pepper, spaghetti.</div><div class="desc">Classic Roman pasta with creamy egg & crispy pancetta.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/1487511/pexels-photo-1487511.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Alfredo"><div class="card-content"><div class="card-title"><span>Fettuccine Alfredo</span><span class="price">₦21,000</span></div><div class="ingredients">🧀 Fresh fettuccine, parmesan, butter, heavy cream, nutmeg.</div><div class="desc">Silky parmesan cream sauce tossed with fresh pasta.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/5949893/pexels-photo-5949893.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Lasagna"><div class="card-content"><div class="card-title"><span>Lasagna della Casa</span><span class="price">₦25,200</span></div><div class="ingredients">🥩 Beef ragù, béchamel, mozzarella, parmesan, lasagna sheets.</div><div class="desc">Layers of rich meat sauce & creamy béchamel baked golden.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/34380282/pexels-photo-34380282.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Truffle"><div class="card-content"><div class="card-title"><span>Mushroom Truffle Tagliatelle</span><span class="price">₦26,600</span></div><div class="ingredients">🍄 Tagliatelle, wild mushrooms, truffle cream, parmesan, parsley.</div><div class="desc">Earthy truffle aroma & velvety sauce.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/18166327/pexels-photo-18166327.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Seafood"><div class="card-content"><div class="card-title"><span>Seafood Linguine</span><span class="price">₦30,800</span></div><div class="ingredients">🦐 Shrimp, calamari, mussels, garlic, cherry tomatoes, white wine.</div><div class="desc">Fresh ocean flavors in a fragrant white wine sauce.</div></div></div>
+  </div>
+
+  <!-- PIZZA -->
+  <div class="title-wrapper" id="pizza"><h2 class="section-title">🍕 Pizza Napoletana</h2></div>
+  <div class="menu-grid">
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/2147491/pexels-photo-2147491.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Margherita"><div class="card-content"><div class="card-title"><span>Margherita</span><span class="price">₦19,600</span></div><div class="ingredients">🍅 Tomato sauce, fresh mozzarella, basil, olive oil.</div><div class="desc">Classic simplicity, true Neapolitan style.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Pepperoni"><div class="card-content"><div class="card-title"><span>Pepperoni Pizza</span><span class="price">₦22,400</span></div><div class="ingredients">🌶️ Tomato sauce, mozzarella, spicy pepperoni, oregano.</div><div class="desc">Bold and crispy pepperoni with melted cheese.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/1653877/pexels-photo-1653877.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Quattro Formaggi"><div class="card-content"><div class="card-title"><span>Quattro Formaggi</span><span class="price">₦23,800</span></div><div class="ingredients">🧀 Mozzarella, gorgonzola, parmesan, fontina cheese.</div><div class="desc">Four-cheese harmony, rich and creamy.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/16677736/pexels-photo-16677736.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Prosciutto e Funghi"><div class="card-content"><div class="card-title"><span>Prosciutto e Funghi</span><span class="price">₦25,200</span></div><div class="ingredients">🍄 Tomato sauce, mozzarella, prosciutto, mushrooms, arugula.</div><div class="desc">Savory ham & earthy mushrooms.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/5903166/pexels-photo-5903166.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Diavola"><div class="card-content"><div class="card-title"><span>Diavola</span><span class="price">₦23,800</span></div><div class="ingredients">🔥 Spicy salami, chili flakes, olives, tomato, mozzarella.</div><div class="desc">Spicy devil's pizza for heat lovers.</div></div></div>
+  </div>
+
+  <!-- VINI – Wine Selection -->
+  <div class="title-wrapper" id="wine"><h2 class="section-title">🍷 Vini — Wine Selection</h2></div>
+  <div class="shelf-container"><img src="https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Wine cellar"></div>
+  <div class="menu-grid">
+    <div class="card"><div class="card-content"><div class="card-title"><span>Chianti Classico</span><span class="price">₦12,600(g)/₦47,600(b)</span></div><div class="ingredients">🍇 Sangiovese | Dry, smooth, cherry & earth.</div><div class="desc">Perfect with pasta & meat.</div></div></div>
+    <div class="card"><div class="card-content"><div class="card-title"><span>Montepulciano d'Abruzzo</span><span class="price">₦11,200/₦42,000</span></div><div class="ingredients">🍇 Montepulciano | Medium-bodied, dark fruit.</div><div class="desc">Robust red, ideal for pizza.</div></div></div>
+    <div class="card"><div class="card-content"><div class="card-title"><span>Pinot Grigio</span><span class="price">₦11,200/₦42,000</span></div><div class="ingredients">🥂 Crisp, green apple & citrus.</div><div class="desc">Light & refreshing with seafood.</div></div></div>
+    <div class="card"><div class="card-content"><div class="card-title"><span>Prosecco</span><span class="price">₦14,000/₦50,400</span></div><div class="ingredients">🍾 Glera grapes | Sparkling, floral.</div><div class="desc">Bubbly & celebratory.</div></div></div>
+  </div>
+
+  <!-- DRINKS & COCKTAILS -->
+  <div class="title-wrapper" id="drinks"><h2 class="section-title">🍸 Drinks & Cocktails</h2></div>
+  <div class="shelf-container"><img src="https://images.pexels.com/photos/34458903/pexels-photo-34458903.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Tropical drinks shelf"></div>
+  <div class="menu-grid">
+    <div class="card"><div class="card-content"><div class="card-title"><span>Aperol Spritz</span><span class="price">₦15,400</span></div><div class="ingredients">🍊 Aperol, prosecco, soda water, orange slice.</div><div class="desc">Bitter-sweet & vibrant.</div></div></div>
+    <div class="card"><div class="card-content"><div class="card-title"><span>Negroni</span><span class="price">₦16,800</span></div><div class="ingredients">🍸 Gin, Campari, sweet vermouth, orange peel.</div><div class="desc">Bold, herbal, timeless classic.</div></div></div>
+    <div class="card"><div class="card-content"><div class="card-title"><span>Bellini</span><span class="price">₦14,000</span></div><div class="ingredients">🍑 Prosecco, white peach purée.</div><div class="desc">Venetian elegance, fruity fizz.</div></div></div>
+    <div class="card"><div class="card-content"><div class="card-title"><span>Limoncello Spritz</span><span class="price">₦15,400</span></div><div class="ingredients">🍋 Limoncello, prosecco, soda, mint.</div><div class="desc">Zesty & refreshing.</div></div></div>
+    <div class="card"><div class="card-content"><div class="card-title"><span>Italian Soda</span><span class="price">₦7,000</span></div><div class="ingredients">🥤 Lemon/blood orange/strawberry + sparkling water.</div><div class="desc">Choose your flavor.</div></div></div>
+    <div class="card"><div class="card-content"><div class="card-title"><span>San Pellegrino Aranciata</span><span class="price">₦5,600</span></div><div class="ingredients">🍊 Italian blood orange soda.</div><div class="desc">Classic refreshment.</div></div></div>
+    <div class="card"><div class="card-content"><div class="card-title"><span>Fresh Lemonade</span><span class="price">₦7,000</span></div><div class="ingredients">🍋 Fresh lemons, mint, cane sugar.</div><div class="desc">Hand-squeezed, perfectly tart.</div></div></div>
+  </div>
+
+  <!-- COFFEE & DOLCI -->
+  <div class="title-wrapper" id="coffee"><h2 class="section-title">☕ Coffee & Dolci</h2></div>
+  <div class="menu-grid">
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Espresso"><div class="card-content"><div class="card-title"><span>Espresso</span><span class="price">₦4,200</span></div><div class="ingredients">☕ 100% Arabica, intense crema.</div><div class="desc">Short, bold, Italian soul.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Cappuccino"><div class="card-content"><div class="card-title"><span>Cappuccino</span><span class="price">₦5,600</span></div><div class="ingredients">🥛 Espresso, steamed milk, foam, cocoa.</div><div class="desc">Velvety morning classic.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/29683251/pexels-photo-29683251.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Tiramisu"><div class="card-content"><div class="card-title"><span>Tiramisu</span><span class="price">₦11,200</span></div><div class="ingredients">🍰 Mascarpone, ladyfingers, espresso, cocoa.</div><div class="desc">Layered coffee dessert.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/15735976/pexels-photo-15735976.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Panna Cotta"><div class="card-content"><div class="card-title"><span>Panna Cotta</span><span class="price">₦9,800</span></div><div class="ingredients">🍮 Cream, vanilla, berry coulis.</div><div class="desc">Silky Italian custard.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/3116848/pexels-photo-3116848.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Cannoli"><div class="card-content"><div class="card-title"><span>Cannoli</span><span class="price">₦11,200</span></div><div class="ingredients">🥛 Ricotta, chocolate chips, powdered sugar.</div><div class="desc">Sicilian crunch & cream.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/4110007/pexels-photo-4110007.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gelato"><div class="card-content"><div class="card-title"><span>Gelato Trio</span><span class="price">₦9,800</span></div><div class="ingredients">🍨 Vanilla, chocolate, stracciatella.</div><div class="desc">Three scoops, pure Italian gelato.</div></div></div>
+    <div class="card"><img class="card-img" src="https://images.pexels.com/photos/324028/pexels-photo-324028.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Latte"><div class="card-content"><div class="card-title"><span>Latte</span><span class="price">₦6,300</span></div><div class="ingredients">🥛 Espresso with steamed milk.</div><div class="desc">Smooth, creamy comfort.</div></div></div>
+  </div>
+
+  <!-- ABOUT SECTION - La Nostra Storia (white/gold theme) -->
+  <div id="about" class="about-section">
+    <h2>🇮🇹 La Nostra Storia — Our Story</h2>
+    <p>At The Grand Dining, we bring the spirit of <strong>la dolce vita</strong> to the heart of Lagos, combining authentic Italian recipes with the finest ingredients to create a truly memorable dining experience. Every dish is crafted with passion and precision, from handmade pasta to perfectly baked pizzas, reflecting both tradition and innovation. More than just a restaurant, The Grand Dining is a place where great food, elegant ambiance, and genuine hospitality come together to create moments worth savoring.</p>
+    <div class="about-signature">— Asekela, Enyinnaya & Chidera</div>
+  </div>
+
+  <!-- RESERVATION card with light / gold elegance -->
+  <div id="reservation" class="reservation-card">
+    <h3>📅 Reserve Your Table</h3>
+    <p style="margin-bottom: 26px; color:#2d2d2d;">Experience authentic Italian dining in Lagos. We look forward to hosting you.</p>
+    <form id="reserveForm">
+      <div class="form-row"><div class="form-group"><label>Full name</label><input type="text" id="resName" placeholder="E.g., Chioma Adeleke" required></div>
+      <div class="form-group"><label>Email</label><input type="email" id="resEmail" placeholder="hello@example.com" required></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="resPhone" placeholder="+234 812 345 6789"></div></div>
+      <div class="form-row"><div class="form-group"><label>Date</label><input type="date" id="resDate" required></div>
+      <div class="form-group"><label>Time</label><select id="resTime"><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
+      <div class="form-group"><label>Guests</label><select id="resGuests"><option>1 person</option><option>2 people</option><option>3 people</option><option>4 people</option><option>5+ group</option></select></div></div>
+      <div class="form-group"><label>Special requests</label><textarea rows="2" placeholder="Dietary notes, celebrations..."></textarea></div>
+      <button type="submit" class="btn-reserve" style="margin-top: 16px;">Confirm Reservation</button>
+      <p id="formFeedback" style="margin-top: 20px; font-style: italic; color: #b68b2c;"></p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 The Grand Dining — Italian Ristorante, Lagos. Authentic flavors, warm hospitality.</p>
+  <p style="margin-top: 10px; font-size: 0.85rem;">📍 12 Bishop Oluwole Street, Victoria Island, Lagos | 📞 +234 901 234 5678</p>
+</footer>
+
+<script>
+  document.getElementById('reserveForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('resName').value.trim();
+    const email = document.getElementById('resEmail').value.trim();
+    const date = document.getElementById('resDate').value;
+    if(!name || !email || !date) { document.getElementById('formFeedback').innerHTML = '❌ Please fill in name, email, and date.'; return; }
+    document.getElementById('formFeedback').innerHTML = `✅ Grazie ${name}! Your table at The Grand Dining is confirmed for ${date}. We'll send a reminder.`;
+    this.reset();
+  });
+</script>
+</body>
+</html>
